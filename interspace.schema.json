@@ -1,0 +1,273 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "$ref": "#/$defs/contract"
+    },
+    {
+      "$ref": "#/$defs/evidence"
+    }
+  ],
+  "$defs": {
+    "decimal": {
+      "type": "string",
+      "pattern": "^-?(0|[1-9][0-9]{0,14})(\\.[0-9]{1,15})?(?![\\s\\S])"
+    },
+    "vector": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/decimal"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "reference": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}(?![\\s\\S])"
+        }
+      },
+      "required": [
+        "id",
+        "revision",
+        "sha256"
+      ],
+      "additionalProperties": false
+    },
+    "frame": {
+      "type": "object",
+      "properties": {
+        "origin": {
+          "$ref": "#/$defs/vector"
+        },
+        "x": {
+          "$ref": "#/$defs/vector"
+        },
+        "y": {
+          "$ref": "#/$defs/vector"
+        }
+      },
+      "required": [
+        "origin",
+        "x",
+        "y"
+      ],
+      "additionalProperties": false
+    },
+    "box": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])"
+        },
+        "lo": {
+          "$ref": "#/$defs/vector"
+        },
+        "hi": {
+          "$ref": "#/$defs/vector"
+        }
+      },
+      "required": [
+        "id",
+        "lo",
+        "hi"
+      ],
+      "additionalProperties": false
+    },
+    "profile": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])"
+        },
+        "kind": {
+          "enum": [
+            "circular-contact",
+            "circular-opening"
+          ]
+        },
+        "frame": {
+          "$ref": "#/$defs/frame"
+        },
+        "radius": {
+          "$ref": "#/$defs/decimal"
+        },
+        "tolerance": {
+          "$ref": "#/$defs/decimal"
+        },
+        "continuity": {
+          "enum": [
+            "none",
+            "G0",
+            "G1"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "kind",
+        "frame",
+        "radius",
+        "tolerance",
+        "continuity"
+      ],
+      "additionalProperties": false
+    },
+    "contract": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "enum": [
+            "interspace/1"
+          ]
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])"
+        },
+        "revision": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])"
+        },
+        "unit": {
+          "enum": [
+            "mm",
+            "m"
+          ]
+        },
+        "frame": {
+          "$ref": "#/$defs/frame"
+        },
+        "profiles": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/profile"
+          },
+          "minItems": 1,
+          "maxItems": 1024
+        },
+        "permitted": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/box"
+          },
+          "minItems": 1,
+          "maxItems": 1024
+        },
+        "excluded": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "volume": {
+                "$ref": "#/$defs/box"
+              },
+              "clearance": {
+                "$ref": "#/$defs/decimal"
+              }
+            },
+            "required": [
+              "volume",
+              "clearance"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 0,
+          "maxItems": 1024
+        }
+      },
+      "required": [
+        "format",
+        "id",
+        "revision",
+        "unit",
+        "frame",
+        "profiles",
+        "permitted",
+        "excluded"
+      ],
+      "additionalProperties": false
+    },
+    "measurement": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])"
+        },
+        "lower": {
+          "$ref": "#/$defs/decimal"
+        },
+        "upper": {
+          "$ref": "#/$defs/decimal"
+        },
+        "level": {
+          "enum": [
+            "preview",
+            "sample",
+            "enclosure"
+          ]
+        },
+        "method": {
+          "type": "string",
+          "pattern": "^[A-Za-z][A-Za-z0-9_.-]{0,63}(?![\\s\\S])"
+        },
+        "source": {
+          "$ref": "#/$defs/reference"
+        }
+      },
+      "required": [
+        "id",
+        "lower",
+        "upper",
+        "level",
+        "method",
+        "source"
+      ],
+      "additionalProperties": false
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "format": {
+          "enum": [
+            "interspace-evidence/1"
+          ]
+        },
+        "contract": {
+          "$ref": "#/$defs/reference"
+        },
+        "candidate": {
+          "$ref": "#/$defs/reference"
+        },
+        "measurements": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/measurement"
+          },
+          "minItems": 0,
+          "maxItems": 4096
+        }
+      },
+      "required": [
+        "format",
+        "contract",
+        "candidate",
+        "measurements"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

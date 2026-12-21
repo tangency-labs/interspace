@@ -1,0 +1,18 @@
+name: Check Interspace
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component rustfmt,clippy
+      - run: cargo +stable fmt --all -- --check
+      - run: cargo +stable clippy --locked --all-targets -- -D warnings
+      - run: python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+      - run: .venv/bin/python -m unittest -v
+      - run: cargo +stable test --locked --all-targets
+        env:
+          INTERSPACE_PYTHON: .venv/bin/python
+      - run: cargo +stable test --locked --doc

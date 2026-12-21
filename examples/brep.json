@@ -1,0 +1,30 @@
+{
+  "rectangle": [
+    "-15",
+    "-5",
+    "15",
+    "5"
+  ],
+  "zPlanes": [
+    "0",
+    "3"
+  ],
+  "innerLoopsOnBothPlanes": [
+    {
+      "cx": "-10",
+      "cy": "0",
+      "radius": "2"
+    },
+    {
+      "cx": "10",
+      "cy": "0",
+      "radius": "2"
+    },
+    {
+      "cx": "0",
+      "cy": "0",
+      "radius": "2"
+    }
+  ],
+  "join": "vertical-ruled-faces"
+}

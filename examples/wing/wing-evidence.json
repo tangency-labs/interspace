@@ -1,0 +1,63 @@
+{
+  "format": "interspace-evidence/1",
+  "contract": {
+    "id": "wing",
+    "revision": "r1",
+    "sha256": "0ece7bbb53939f79fbcfe04b3c9ffe939ddeac5005371f7db03187243e9b4f32"
+  },
+  "candidate": {
+    "id": "wing",
+    "revision": "r1",
+    "sha256": "500e511a788143311cea576a6ef7d5ad0edb21a435fbc4135ad48b1c7289e53b"
+  },
+  "measurements": [
+    {
+      "id": "port",
+      "lower": "0",
+      "upper": "0",
+      "level": "enclosure",
+      "method": "wing-v1",
+      "source": {
+        "id": "wing",
+        "revision": "r1",
+        "sha256": "500e511a788143311cea576a6ef7d5ad0edb21a435fbc4135ad48b1c7289e53b"
+      }
+    },
+    {
+      "id": "starboard",
+      "lower": "0",
+      "upper": "0",
+      "level": "enclosure",
+      "method": "wing-v1",
+      "source": {
+        "id": "wing",
+        "revision": "r1",
+        "sha256": "500e511a788143311cea576a6ef7d5ad0edb21a435fbc4135ad48b1c7289e53b"
+      }
+    },
+    {
+      "id": "envelope",
+      "lower": "1",
+      "upper": "1",
+      "level": "enclosure",
+      "method": "wing-v1",
+      "source": {
+        "id": "wing",
+        "revision": "r1",
+        "sha256": "500e511a788143311cea576a6ef7d5ad0edb21a435fbc4135ad48b1c7289e53b"
+      }
+    },
+    {
+      "id": "keepout",
+      "lower": "7",
+      "upper": "11",
+      "level": "enclosure",
+      "method": "wing-v1",
+      "source": {
+        "id": "wing",
+        "revision": "r1",
+        "sha256": "500e511a788143311cea576a6ef7d5ad0edb21a435fbc4135ad48b1c7289e53b"
+      }
+    }
+  ]
+}

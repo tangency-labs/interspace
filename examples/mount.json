@@ -1,0 +1,106 @@
+{
+  "format": "interspace/1",
+  "id": "mount",
+  "revision": "r1",
+  "unit": "mm",
+  "frame": {
+    "origin": [
+      "0",
+      "0",
+      "0"
+    ],
+    "x": [
+      "1",
+      "0",
+      "0"
+    ],
+    "y": [
+      "0",
+      "1",
+      "0"
+    ]
+  },
+  "profiles": [
+    {
+      "id": "left",
+      "kind": "circular-opening",
+      "frame": {
+        "origin": [
+          "-10",
+          "0",
+          "0"
+        ],
+        "x": [
+          "1",
+          "0",
+          "0"
+        ],
+        "y": [
+          "0",
+          "1",
+          "0"
+        ]
+      },
+      "radius": "2",
+      "tolerance": "0.05",
+      "continuity": "none"
+    },
+    {
+      "id": "right",
+      "kind": "circular-opening",
+      "frame": {
+        "origin": [
+          "10",
+          "0",
+          "0"
+        ],
+        "x": [
+          "1",
+          "0",
+          "0"
+        ],
+        "y": [
+          "0",
+          "1",
+          "0"
+        ]
+      },
+      "radius": "2",
+      "tolerance": "0.05",
+      "continuity": "none"
+    }
+  ],
+  "permitted": [
+    {
+      "id": "envelope",
+      "lo": [
+        "-16",
+        "-6",
+        "-1"
+      ],
+      "hi": [
+        "16",
+        "6",
+        "4"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "volume": {
+        "id": "motor",
+        "lo": [
+          "-1",
+          "-1",
+          "-2"
+        ],
+        "hi": [
+          "1",
+          "1",
+          "6"
+        ]
+      },
+      "clearance": "0.25"
+    }
+  ]
+}

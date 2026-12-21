@@ -1,0 +1,63 @@
+{
+  "format": "interspace-evidence/1",
+  "contract": {
+    "id": "mount",
+    "revision": "r1",
+    "sha256": "93bd0e26fbcb0763dd22680acf96b380640678a5424961c1f88ccfdb41e98c85"
+  },
+  "candidate": {
+    "id": "shifted",
+    "revision": "r1",
+    "sha256": "29ec6f6e21ca1c93b46147a2358dc6f014edd5618fc69aa956c6585a2dd8ebdf"
+  },
+  "measurements": [
+    {
+      "id": "left",
+      "lower": "0.1",
+      "upper": "0.1",
+      "level": "enclosure",
+      "method": "plate-v1",
+      "source": {
+        "id": "shifted",
+        "revision": "r1",
+        "sha256": "29ec6f6e21ca1c93b46147a2358dc6f014edd5618fc69aa956c6585a2dd8ebdf"
+      }
+    },
+    {
+      "id": "right",
+      "lower": "0",
+      "upper": "0",
+      "level": "enclosure",
+      "method": "plate-v1",
+      "source": {
+        "id": "shifted",
+        "revision": "r1",
+        "sha256": "29ec6f6e21ca1c93b46147a2358dc6f014edd5618fc69aa956c6585a2dd8ebdf"
+      }
+    },
+    {
+      "id": "envelope",
+      "lower": "1",
+      "upper": "1",
+      "level": "enclosure",
+      "method": "plate-v1",
+      "source": {
+        "id": "shifted",
+        "revision": "r1",
+        "sha256": "29ec6f6e21ca1c93b46147a2358dc6f014edd5618fc69aa956c6585a2dd8ebdf"
+      }
+    },
+    {
+      "id": "motor",
+      "lower": "0.58",
+      "upper": "0.59",
+      "level": "enclosure",
+      "method": "plate-v1",
+      "source": {
+        "id": "shifted",
+        "revision": "r1",
+        "sha256": "29ec6f6e21ca1c93b46147a2358dc6f014edd5618fc69aa956c6585a2dd8ebdf"
+      }
+    }
+  ]
+}

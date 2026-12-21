@@ -1,0 +1,106 @@
+{
+  "format": "interspace/1",
+  "id": "wing",
+  "revision": "r1",
+  "unit": "mm",
+  "frame": {
+    "origin": [
+      "0",
+      "0",
+      "0"
+    ],
+    "x": [
+      "1",
+      "0",
+      "0"
+    ],
+    "y": [
+      "0",
+      "1",
+      "0"
+    ]
+  },
+  "profiles": [
+    {
+      "id": "port",
+      "kind": "circular-contact",
+      "frame": {
+        "origin": [
+          "75",
+          "-80",
+          "0"
+        ],
+        "x": [
+          "1",
+          "0",
+          "0"
+        ],
+        "y": [
+          "0",
+          "0",
+          "1"
+        ]
+      },
+      "radius": "0.75",
+      "tolerance": "0",
+      "continuity": "none"
+    },
+    {
+      "id": "starboard",
+      "kind": "circular-contact",
+      "frame": {
+        "origin": [
+          "75",
+          "80",
+          "0"
+        ],
+        "x": [
+          "1",
+          "0",
+          "0"
+        ],
+        "y": [
+          "0",
+          "0",
+          "-1"
+        ]
+      },
+      "radius": "0.75",
+      "tolerance": "0",
+      "continuity": "none"
+    }
+  ],
+  "permitted": [
+    {
+      "id": "envelope",
+      "lo": [
+        "-1",
+        "-81",
+        "-7"
+      ],
+      "hi": [
+        "101",
+        "81",
+        "7"
+      ]
+    }
+  ],
+  "excluded": [
+    {
+      "volume": {
+        "id": "keepout",
+        "lo": [
+          "39",
+          "63",
+          "-1"
+        ],
+        "hi": [
+          "41",
+          "65",
+          "1"
+        ]
+      },
+      "clearance": "5"
+    }
+  ]
+}
