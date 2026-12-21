@@ -147,3 +147,16 @@ class ReplayTests(unittest.TestCase):
         def alter(e):
             e["measurements"][0]["source"] = e["contract"]
         self.assertEqual(self.replay("brep", alter=alter), "indeterminate")
+
+
+class CommandTests(unittest.TestCase):
+    def test_no_abbreviated_trust(self):
+        import subprocess
+        import sys
+        from pathlib import Path
+        command = [sys.executable, Path(__file__).with_name("interspace.py"),
+                   HERE / "mount.json", HERE / "brep-evidence.json", HERE / "brep.json"]
+        for option, expected in [("--t", 2), ("--truste", 2), ("--trusted", 0)]:
+            with self.subTest(option=option):
+                run = subprocess.run([*command, option], capture_output=True)
+                self.assertEqual(run.returncode, expected, run.stdout)

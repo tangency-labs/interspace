@@ -139,7 +139,7 @@ def evaluate(contract_bytes, evidence_bytes, candidate_bytes, *, trusted=False, 
 
 
 if __name__ == "__main__":
-    parser = argparse.ArgumentParser()
+    parser = argparse.ArgumentParser(allow_abbrev=False)
     for kind in ("contract", "evidence", "candidate"):
         parser.add_argument(kind, type=Path)
     parser.add_argument("--trusted", action="store_true", help="Evidence independently verified")
