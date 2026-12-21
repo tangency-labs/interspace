@@ -1,4 +1,4 @@
-# Interspace
+![interspace — Open geometry contracts](assets/og-image.jpg)
 
 Interspace is a working draft for exchanging geometry requirements between
 independent designers, agents and CAD systems. Two parts can satisfy the same
